@@ -18,7 +18,7 @@ The critical items were Vite, Vitest, cross-spawn and tinypool. Affected develop
 | [ws memory-exhaustion advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) | jsdom's development/test dependency, not a new application WebSocket server. | Patched to **8.23.4**. |
 | Remaining high/moderate/low entries | Lint/build/test dependencies, including brace-expansion, browserslist, form-data, js-yaml, nanoid, source-map-js, zod, minimatch, TypeScript ESLint, Babel and related transitive packages. | Applied compatible updates with `npm audit fix`, without `--force`, blanket overrides or an unrelated framework rewrite. |
 
-Only Vite and Vitest needed explicit development-package upgrades. The subsequent compatible patch pass removed the remaining reported advisories. Runtime dependencies were not expanded.
+Only Vite and Vitest needed explicit development-package upgrades. The subsequent compatible patch pass removed the remaining reported advisories. Runtime dependencies were not expanded. Corporate mirror tarball URLs were normalized to public npm URLs for reproducible GitHub installs; versions and integrity hashes were preserved. A clean offline `npm ci` was then checked against the lockfile.
 
 ## Final evidence
 
