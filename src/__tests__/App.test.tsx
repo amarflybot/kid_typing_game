@@ -1,34 +1,93 @@
-import { render, screen, fireEvent } from '@testing-library/react'
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
+import { render, screen, fireEvent, within } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
 import App from '../App'
-import { STORAGE_KEYS } from '../utils/localStorage'
+import { EXPLORER_KEY, loadFamily, type Family } from '../adventure/progress'
 
-describe('App', () => {
-  beforeEach(() => {
-    window.localStorage.clear()
-    vi.spyOn(Math, 'random').mockReturnValue(0)
-  })
+const nav = (name: string) => fireEvent.click(within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('button', { name }))
+const pack = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Add a pack' }))
+  for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Add a single' }))
+}
 
-  afterEach(() => {
-    vi.restoreAllMocks()
-  })
-
-  it('clears saved app progress from the header reset button', () => {
-    window.localStorage.setItem(STORAGE_KEYS.activeTab, JSON.stringify('math'))
-    window.localStorage.setItem(STORAGE_KEYS.mathScore, JSON.stringify({ stars: 8, streak: 2, answers: 12 }))
-    window.localStorage.setItem(STORAGE_KEYS.hindiScore, JSON.stringify({ stars: 5, streak: 2, answered: 9 }))
-    window.localStorage.setItem(STORAGE_KEYS.ladderScore, JSON.stringify({ score: 90, level: 4 }))
-
+describe('Little Trail family journeys', () => {
+  beforeEach(() => window.localStorage.clear())
+  it('opens a real island with four selectable learning adventures', () => {
     render(<App />)
-
-    expect(screen.getByText('Math Stars').parentElement?.querySelector('.status-value')).toHaveTextContent('8')
-
-    fireEvent.click(screen.getByRole('button', { name: /Reset Progress/i }))
-
-    expect(window.localStorage.getItem(STORAGE_KEYS.mathScore)).toBeNull()
-    expect(window.localStorage.getItem(STORAGE_KEYS.hindiScore)).toBeNull()
-    expect(window.localStorage.getItem(STORAGE_KEYS.ladderScore)).toBeNull()
-    expect(screen.getByText('Level').parentElement?.querySelector('.status-value')).toHaveTextContent('1')
-    expect(screen.getByText('Coins').parentElement?.querySelector('.status-value')).toHaveTextContent('0')
+    expect(screen.getByRole('heading', { name: /Hello, Explorer/ })).toBeInTheDocument()
+    for (const name of ['Cargo Cove', 'Lantern Letters', 'Ramp Rescue', 'Trail Architect']) expect(screen.getByRole('button', { name: new RegExp(`Explore ${name}`) })).toBeInTheDocument()
+    expect(loadFamily().family.profiles).toHaveLength(1)
+  })
+  it('keeps wrong cargo on the same stop, then records a supported completion once', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Pack & count/ }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add a pack' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Check cargo' }))
+    expect(screen.getByText(/You packed 10. Add some more/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Stop 1 of 3')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Next stop' })).not.toBeInTheDocument()
+    for (let i = 0; i < 4; i++) fireEvent.click(screen.getByRole('button', { name: 'Add a single' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Check cargo' }))
+    expect(screen.getByText(/1 packs of 10 and 4 singles/)).toBeInTheDocument()
+    const data = loadFamily().family.profiles[0]
+    expect(data.observations).toHaveLength(1)
+    expect(data.observations[0]).toMatchObject({ attempts: 2, hints: 0, skill: 'bundles' })
+    expect(data.expeditions).toHaveLength(0)
+    fireEvent.click(screen.getByRole('button', { name: 'Next stop' }))
+    expect(screen.getByRole('heading', { name: 'Fix the delivery route' })).toBeInTheDocument()
+  })
+  it('finishes exactly three stops and keeps a completed expedition after reload', () => {
+    const app = render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Pack & count/ }))
+    pack()
+    fireEvent.click(screen.getByRole('button', { name: 'A little hint' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Check cargo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next stop' }))
+    fireEvent.click(screen.getByRole('button', { name: '19' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Next stop' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add a pack' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add a single' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Add a single' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Check cargo' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Finish expedition' }))
+    expect(screen.getByRole('heading', { name: 'Look how far you went!' })).toBeInTheDocument()
+    expect(loadFamily().family.profiles[0].observations).toHaveLength(3)
+    expect(loadFamily().family.profiles[0].observations[0].hints).toBe(1)
+    expect(loadFamily().family.profiles[0].expeditions).toHaveLength(1)
+    app.unmount()
+    render(<App />)
+    nav('My journal')
+    expect(screen.getByText('1 expedition in your journal')).toBeInTheDocument()
+  })
+  it('offers visible Hindi instructions, preserves preference and handles missing audio', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /हिन्दी मदद/ }))
+    expect(screen.getByText(/मैं पिप हूँ/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /Pack & count/ }))
+    expect(screen.getByText(/14 चीज़ें पैक करो/)).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'Hear Hindi help' }))
+    expect(screen.getByText(/Sound is unavailable here/)).toBeInTheDocument()
+    expect(loadFamily().family.hindi).toBe(true)
+  })
+  it('keeps explorers separate and resets only the selected new journal after confirmation', () => {
+    window.localStorage.setItem('kid-game:math-score', '{"stars":7}')
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /Pack & count/ }))
+    pack()
+    fireEvent.click(screen.getByRole('button', { name: 'Check cargo' }))
+    nav('Grown-ups')
+    fireEvent.click(screen.getByRole('button', { name: 'Add explorer' }))
+    fireEvent.change(screen.getByLabelText('Explorer’s nickname'), { target: { value: 'River' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Create local profile' }))
+    expect(screen.getByText('A fresh journal')).toBeInTheDocument()
+    expect(loadFamily().family.profiles).toHaveLength(2)
+    const first = loadFamily().family.profiles[0]
+    expect(first.observations).toHaveLength(1)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Active explorer' }), { target: { value: first.id } })
+    fireEvent.click(screen.getByRole('button', { name: /Clear Explorer’s expedition journal/ }))
+    expect(loadFamily().family.profiles[0].observations).toHaveLength(1)
+    fireEvent.click(screen.getByRole('button', { name: 'Yes, clear this journal' }))
+    expect(loadFamily().family.profiles[0].observations).toHaveLength(0)
+    expect(window.localStorage.getItem('kid-game:math-score')).toBe('{"stars":7}')
+    expect((JSON.parse(window.localStorage.getItem(EXPLORER_KEY)!) as Family).profiles).toHaveLength(2)
   })
 })

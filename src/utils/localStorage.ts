@@ -20,7 +20,7 @@ export const readStoredValue = <T,>(key: string, fallback: T): T => {
       !Array.isArray(fallback) &&
       !Array.isArray(parsed)
     ) {
-      return { ...fallback, ...parsed } as T
+      return { ...fallback, ...parsed }
     }
     return parsed as T
   } catch {

@@ -25,3 +25,22 @@ dist-ssr
 /.venv/
 /.npm-cache/
 /.oca/custom_code_review_guidelines.txt
+/playwright-report/
+/test-results/
+
+# Keep a curated visual baseline; the full browser corpus stays local.
+/docs/evidence/*.png
+!/docs/evidence/1440x1000-island.png
+!/docs/evidence/1024x768-island.png
+!/docs/evidence/768x1024-island.png
+!/docs/evidence/390x844-island.png
+!/docs/evidence/1024x768-cargo-retry-hindi.png
+!/docs/evidence/768x1024-reading.png
+!/docs/evidence/1024x768-science.png
+!/docs/evidence/390x844-reasoning.png
+!/docs/evidence/768x1024-parent-journal.png
+!/docs/evidence/768x1024-partial-journal.png
+!/docs/evidence/768x1024-empty-profile.png
+!/docs/evidence/768x1024-audio-storage-unavailable.png
+!/docs/evidence/768x1024-reset-confirmation.png
+!/docs/evidence/768x1024-expedition-complete.png

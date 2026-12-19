@@ -1,0 +1,120 @@
+{
+  "contract": "../design-contract.md — original field-journal explorer app, four playable touch adventures, explicit retries, English with optional Hindi help, separate local profiles and subject trails.",
+  "targetViewports": [
+    "1440x1000",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "29 axe scans across map, all four games, Hindi, completion, parents and fallback UI: zero violations. Keyboard focus was checked at each viewport; visible controls at least 44px high on home, major game buttons 48–58px. Reduced motion checked on the parcel. Compact rail buttons have explicit names. A full screen-reader/hardware audit is still untested."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "All four target viewports exercised using isolated browser contexts, tablet touch enabled. 49 full-page screenshots saved and representative tablet/phone/desktop views visually inspected. No horizontal document overflow across captured states, including Hindi, long nicknames and parent tables."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "Gameplay and content are bundled synchronously; there is no network lesson loader. Voice discovery can lag; text remains stable and missing/not-ready voice behavior and retry were tested in narration.test.ts."
+    },
+    "empty": {
+      "status": "pass",
+      "evidence": "New profile shows A fresh journal and a playable start action; rendered empty-profile screenshots at all four viewports."
+    },
+    "error": {
+      "status": "pass",
+      "evidence": "Cargo/word/route incorrect attempts stay on the puzzle with a specific retry path. Missing audio and blocked initial storage visibly explain recovery in 768x1024-audio-storage-unavailable.png. Storage corruption is also covered by unit tests."
+    },
+    "partial": {
+      "status": "pass",
+      "evidence": "partial-journal screenshots show maths evidence while other subjects have no observations. Existing data remains visible and unplayed skills use dashes and starting guidance."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "All four activities complete in browser tests. Full three-stop expedition reaches a finish screen, records one expedition and persists through reload; completion screenshots at each target."
+    },
+    "permission": {
+      "status": "pass",
+      "evidence": "No auth or device permissions are requested. Journal clearing requires explicit second action; reset-confirmation screenshots and cancellation exercised at all target viewports. Unit test verifies only the selected profile is reset and earlier scores survive."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x1000",
+      "artifact": "1440x1000-island.png",
+      "observation": "Original illustrated map and clear adventure navigation; actual playable entry."
+    },
+    {
+      "viewport": "1024x768",
+      "artifact": "1024x768-island.png",
+      "observation": "Original illustrated map and clear adventure navigation; actual playable entry."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-island.png",
+      "observation": "Original illustrated map and clear adventure navigation; actual playable entry."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "390x844-island.png",
+      "observation": "Original illustrated map and clear adventure navigation; actual playable entry."
+    },
+    {
+      "viewport": "1024x768",
+      "artifact": "1024x768-cargo-retry-hindi.png",
+      "observation": "English instruction, visible Hindi help, quantity controls and guided retry on same stop."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-reading.png",
+      "observation": "Ordered letter/digraph tiles, spelling support and deliberate next action."
+    },
+    {
+      "viewport": "1024x768",
+      "artifact": "1024x768-science.png",
+      "observation": "Ramp setup, prediction, observed delivery and recorded test."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "390x844-reasoning.png",
+      "observation": "Spatial route and ordered arrow program, touch controls, success feedback."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-parent-journal.png",
+      "observation": "Per-skill first-try/helped observations and independent subject trail selectors."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-partial-journal.png",
+      "observation": "partial journal state exercised and visually checked."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-empty-profile.png",
+      "observation": "empty profile state exercised and visually checked."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-audio-storage-unavailable.png",
+      "observation": "Text and Hindi controls remain usable when sound and persistent writes are unavailable."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-reset-confirmation.png",
+      "observation": "reset confirmation state exercised and visually checked."
+    },
+    {
+      "viewport": "768x1024",
+      "artifact": "768x1024-expedition-complete.png",
+      "observation": "expedition complete state exercised and visually checked."
+    }
+  ],
+  "limitations": [
+    "No historical screenshot baseline: visual regression comparison is inconclusive.",
+    "Native tablet hardware, audible voice quality and full screen-reader testing remain for family/device playtesting.",
+    "No efficacy or mastery validation; early reading is an 18-card foundation, not a complete age-six-to-nine curriculum."
+  ]
+}

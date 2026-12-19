@@ -46,7 +46,7 @@ const playTone = (ctxRef: AudioContextRef, freq: number, duration = 0.1, type: O
     osc.connect(gain)
     gain.connect(ctx.destination)
     osc.frequency.value = freq
-    osc.type = type as OscillatorType
+    osc.type = type
     gain.gain.setValueAtTime(0.15, ctx.currentTime)
     gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + duration)
     osc.start(ctx.currentTime)

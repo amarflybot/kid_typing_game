@@ -38,4 +38,12 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    files: ['**/*.{ts,tsx}'],
+    rules: {
+      // TypeScript checks identifiers and its rule understands type-only parameters.
+      'no-unused-vars': 'off',
+      'no-undef': 'off',
+    },
+  },
 ])

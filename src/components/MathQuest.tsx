@@ -52,7 +52,7 @@ type MathChallenge = {
   shapeTiles?: ShapeTile[]
   measureItems?: MeasureItem[]
   positionItems?: PositionItem[]
-  colors: [string, string]
+  colors: readonly [string, string]
 }
 
 type AnswerState = 'correct' | 'wrong' | ''
@@ -465,7 +465,7 @@ const createChallengeOrder = (length: number, limit = length) => {
 }
 
 const getAnswerState = (option: MathAnswer, selectedAnswer: MathAnswer | null, answer: MathAnswer): AnswerState => {
-  if (selectedAnswer !== null && option === answer) return 'correct'
+  if (selectedAnswer === answer && option === answer) return 'correct'
   if (selectedAnswer === option && option !== answer) return 'wrong'
   return ''
 }
@@ -496,7 +496,7 @@ const renderChallengeVisual = (challenge: MathChallenge, onObjectTap: () => void
             aria-label={`ten frame box ${index + 1}`}
             onClick={onObjectTap}
           >
-            {index < challenge.tenFrame!.filled ? challenge.tenFrame.emoji : ''}
+            {index < challenge.tenFrame!.filled ? challenge.tenFrame!.emoji : ''}
           </button>
         ))}
       </div>
@@ -619,7 +619,7 @@ export function MathQuest() {
   }, [answers, stars, streak])
 
   const handleAnswer = (answer: MathAnswer) => {
-    if (selectedAnswer !== null) return
+    if (selectedAnswer === challenge.answer) return
 
     const correct = answer === challenge.answer
     setSelectedAnswer(answer)
@@ -632,6 +632,7 @@ export function MathQuest() {
     } else {
       setStreak(0)
       setFeedback(pickMessage(TRY_MESSAGES, answers + String(answer).length))
+      return
     }
 
     clearNextProblemTimeout()
@@ -695,7 +696,7 @@ export function MathQuest() {
                   type="button"
                   className={`math-answer ${answerState}`}
                   aria-pressed={selectedAnswer === option}
-                  disabled={selectedAnswer !== null}
+                  disabled={selectedAnswer === challenge.answer}
                   onClick={() => handleAnswer(option)}
                 >
                   {option}

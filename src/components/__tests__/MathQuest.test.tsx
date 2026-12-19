@@ -42,7 +42,7 @@ describe('MathQuest', () => {
     }
   })
 
-  it('records a wrong answer and automatically moves forward', () => {
+  it('keeps a wrong answer on the same problem and allows a guided retry', () => {
     vi.useFakeTimers()
     try {
       render(<MathQuest />)
@@ -57,7 +57,11 @@ describe('MathQuest', () => {
         vi.advanceTimersByTime(900)
       })
 
-      expect(screen.getByText('Snack Basket')).toBeInTheDocument()
+      expect(screen.getByText('Star Count')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: '6' })).toBeEnabled()
+      expect(screen.getByRole('button', { name: '6' })).not.toHaveClass('correct')
+      fireEvent.click(screen.getByRole('button', { name: '6' }))
+      expect(getChipValue('Math Stars')).toBe('1')
     } finally {
       vi.useRealTimers()
     }

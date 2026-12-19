@@ -68,8 +68,8 @@ const createBuilderState = (): BuilderState => {
   const slotCount = challenge.card.word.length
   return {
     challenge,
-    slots: Array.from<string>({ length: slotCount }, () => ''),
-    placement: Array.from<(number | null)>({ length: slotCount }, () => null),
+    slots: Array.from({ length: slotCount }, () => ''),
+    placement: Array.from({ length: slotCount }, () => null),
   }
 }
 

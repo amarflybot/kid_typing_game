@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom'
+import '@testing-library/jest-dom/vitest'
 
 class MockOscillatorNode {
   frequency = { value: 0 }
@@ -30,6 +30,7 @@ class MockAudioContext {
 }
 
 if (typeof window !== 'undefined') {
+  window.scrollTo = () => {}
   window.AudioContext = MockAudioContext as unknown as typeof AudioContext
   window.webkitAudioContext = MockAudioContext as unknown as typeof AudioContext
   if (!window.requestAnimationFrame) {

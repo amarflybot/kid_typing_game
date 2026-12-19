@@ -1,0 +1,180 @@
+{
+  "checks": 167,
+  "screenshots": [
+    "1440x1000-island.png",
+    "1440x1000-cargo-retry-hindi.png",
+    "1440x1000-cargo-success.png",
+    "1440x1000-expedition-complete.png",
+    "1440x1000-partial-journal.png",
+    "1440x1000-reading.png",
+    "1440x1000-science.png",
+    "1440x1000-reasoning.png",
+    "1440x1000-parent-journal.png",
+    "1440x1000-reset-confirmation.png",
+    "1440x1000-empty-profile.png",
+    "1440x1000-long-nickname.png",
+    "1024x768-island.png",
+    "1024x768-cargo-retry-hindi.png",
+    "1024x768-cargo-success.png",
+    "1024x768-expedition-complete.png",
+    "1024x768-partial-journal.png",
+    "1024x768-reading.png",
+    "1024x768-science.png",
+    "1024x768-reasoning.png",
+    "1024x768-parent-journal.png",
+    "1024x768-reset-confirmation.png",
+    "1024x768-empty-profile.png",
+    "1024x768-long-nickname.png",
+    "768x1024-island.png",
+    "768x1024-cargo-retry-hindi.png",
+    "768x1024-cargo-success.png",
+    "768x1024-expedition-complete.png",
+    "768x1024-partial-journal.png",
+    "768x1024-reading.png",
+    "768x1024-science.png",
+    "768x1024-reasoning.png",
+    "768x1024-parent-journal.png",
+    "768x1024-reset-confirmation.png",
+    "768x1024-empty-profile.png",
+    "768x1024-long-nickname.png",
+    "390x844-island.png",
+    "390x844-cargo-retry-hindi.png",
+    "390x844-cargo-success.png",
+    "390x844-expedition-complete.png",
+    "390x844-partial-journal.png",
+    "390x844-reading.png",
+    "390x844-science.png",
+    "390x844-reasoning.png",
+    "390x844-parent-journal.png",
+    "390x844-reset-confirmation.png",
+    "390x844-empty-profile.png",
+    "390x844-long-nickname.png",
+    "768x1024-audio-storage-unavailable.png"
+  ],
+  "accessibility": [
+    {
+      "state": "1440-island",
+      "violations": []
+    },
+    {
+      "state": "1440-cargo-hindi",
+      "violations": []
+    },
+    {
+      "state": "1440-finish",
+      "violations": []
+    },
+    {
+      "state": "1440-reading",
+      "violations": []
+    },
+    {
+      "state": "1440-science",
+      "violations": []
+    },
+    {
+      "state": "1440-reasoning",
+      "violations": []
+    },
+    {
+      "state": "1440-parents",
+      "violations": []
+    },
+    {
+      "state": "1024-island",
+      "violations": []
+    },
+    {
+      "state": "1024-cargo-hindi",
+      "violations": []
+    },
+    {
+      "state": "1024-finish",
+      "violations": []
+    },
+    {
+      "state": "1024-reading",
+      "violations": []
+    },
+    {
+      "state": "1024-science",
+      "violations": []
+    },
+    {
+      "state": "1024-reasoning",
+      "violations": []
+    },
+    {
+      "state": "1024-parents",
+      "violations": []
+    },
+    {
+      "state": "768-island",
+      "violations": []
+    },
+    {
+      "state": "768-cargo-hindi",
+      "violations": []
+    },
+    {
+      "state": "768-finish",
+      "violations": []
+    },
+    {
+      "state": "768-reading",
+      "violations": []
+    },
+    {
+      "state": "768-science",
+      "violations": []
+    },
+    {
+      "state": "768-reasoning",
+      "violations": []
+    },
+    {
+      "state": "768-parents",
+      "violations": []
+    },
+    {
+      "state": "390-island",
+      "violations": []
+    },
+    {
+      "state": "390-cargo-hindi",
+      "violations": []
+    },
+    {
+      "state": "390-finish",
+      "violations": []
+    },
+    {
+      "state": "390-reading",
+      "violations": []
+    },
+    {
+      "state": "390-science",
+      "violations": []
+    },
+    {
+      "state": "390-reasoning",
+      "violations": []
+    },
+    {
+      "state": "390-parents",
+      "violations": []
+    },
+    {
+      "state": "audio-storage-unavailable",
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "networkErrors": [],
+  "views": [
+    "1440x1000",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ]
+}
